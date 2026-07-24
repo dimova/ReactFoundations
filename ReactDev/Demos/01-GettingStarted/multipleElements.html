@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <title>Creating Multiple Elements</title>
+</head>
+<body>
+
+<div id='root'></div>
+
+<script type="importmap">
+{
+    "imports": {
+        "react": "https://esm.sh/react?dev",
+        "react-dom/client": "https://esm.sh/react-dom/client?dev"
+    }
+}
+</script>
+    
+<script type="module">
+    import React from "react"
+    import { createRoot } from "react-dom/client"
+
+    const products = [
+        'Swansea City shirt',
+        'Cardiff City shirt',
+        'Bugatti Divo',
+        '55in OLED HD TV',
+        'Carving skis',
+        'Ski boots'
+    ]
+
+    const shops = ['London', 'Paris', 'NY', 'Swansea']
+
+    function ItemList({ items }) {
+        return React.createElement(
+            'ul',
+            null,
+            items.map(item => React.createElement('li', { key: item }, item))
+        )
+    }
+
+    function RetailSection({ title, items }) {
+        return React.createElement(
+            React.Fragment,
+            null,
+            React.createElement('h1', null, title),
+            React.createElement(ItemList, { items })
+        )
+    }
+
+    function Retailer() {
+        return React.createElement('div', { id: 'retailerInfo' },
+            React.createElement(RetailSection, { title: 'Catalog', items: products }),
+            React.createElement(RetailSection, { title: 'Shops', items: shops })
+        )
+    }
+    
+    const root = createRoot(document.getElementById('root'))
+    root.render(React.createElement(Retailer))
+
+</script>
+
+</body>
+</html>
